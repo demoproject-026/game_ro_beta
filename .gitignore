@@ -1,0 +1,15 @@
+# Node / general
+node_modules/
+npm-debug.log*
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# Build outputs
+dist/
+build/

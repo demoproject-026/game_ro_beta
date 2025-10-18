@@ -1,0 +1,1 @@
+This folder holds placeholder audio filenames. Replace these files with real audio and keep the filenames (or update references in code):\n- lobby-music.mp3\n- map1-music.mp3\n- map2-music.mp3\n- map3-music.mp3\n- map4-music.mp3\n- map5-music.mp3\n- sfx-attack.wav\n- sfx-skill.wav\n- sfx-monster-death.wav\n- sfx-player-death.wav\n- sfx-monster-attack.wav\n

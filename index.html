@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ragnarok — Survivor Prototype</title>
+  <meta name="description" content="Ragnarok Survivor Prototype - A fan-made survival RPG based on Ragnarok Online." />
+  <link rel="stylesheet" href="style.css">
+  <!-- site favicon / tab logo -->
+  <link rel="icon" type="image/png" href="assets/class-logo/game-logo.png">  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- floating audio button (FAB) with popup for controls -->
+  <div id="audio-fab-container">
+    <div class="fab-wrapper">
+      <button id="audio-fab" class="btn" title="เสียง" aria-haspopup="dialog" aria-expanded="false">🎵</button>
+      <div id="audio-popup" class="audio-popup hidden" role="dialog" aria-hidden="true" aria-label="การตั้งค่าเสียง">
+        <div class="audio-row">
+          <button id="music-toggle" class="icon-btn" aria-pressed="false" title="ปิด/เปิดเพลง"><span class="icon">🎵</span><span class="label">เพลง</span></button>
+        </div>
+        <div class="audio-row">
+          <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="ปรับความดังเพลง" />
+        </div>
+        <div class="audio-row">
+          <button id="sfx-toggle" class="icon-btn" aria-pressed="false" title="ปิด/เปิดเสียงเอฟเฟค"><span class="icon">🔉</span><span class="label">เอฟเฟค</span></button>
+        </div>
+        <div class="audio-row">
+          <input id="sfx-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="ปรับความดังเอฟเฟค" />
+        </div>
+      </div>
+    </div>
+    <!-- UI Settings FAB -->
+    <div class="fab-wrapper">
+      <button id="settings-fab" class="btn" title="ตั้งค่า UI" aria-haspopup="dialog" aria-expanded="false">⚙️</button>
+      <div id="settings-popup" class="audio-popup hidden" role="dialog" aria-hidden="true" aria-label="การตั้งค่า UI">
+        <div class="audio-row">
+          <button id="toggle-dpad-btn" class="icon-btn" aria-pressed="true"><span class="icon">🕹️</span><span class="label">ปุ่มเดิน</span></button>
+        </div>
+        <div class="audio-row">
+          <button id="toggle-skills-btn" class="icon-btn" aria-pressed="true"><span class="icon">⚔️</span><span class="label">ปุ่มสกิล</span></button>
+        </div>
+        <div class="audio-row" style="margin-top: 8px;">
+          <button id="edit-ui-btn" class="btn" style="width:100%;">แก้ไขตำแหน่ง UI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- LOBBY (unchanged) -->
+  <div id="lobby" class="screen active">
+    <header class="topbar">
+      <h1>Ragnarok — Survivor Prototype</h1>
+      <div class="tag">Responsive · Mobile & Desktop</div>
+    </header>
+
+    <main class="lobby-main">
+      <aside class="class-list" aria-label="เลือกอาชีพ">
+        <div class="class-item" data-class="sword">🗡️<span>นักดาบ</span></div>
+        <div class="class-item" data-class="archer">🏹<span>นักธนู</span></div>
+        <div class="class-item" data-class="mage">🔮<span>นักเวท</span></div>
+        <div class="class-item" data-class="thief">🥷<span>โจร</span></div>
+        <div class="class-item" data-class="merchant">💰<span>พ่อค้า</span></div>
+        <div class="class-item" data-class="priest">✝️<span>นักบวช</span></div>
+      </aside>
+
+      <section class="center-preview">
+        <button id="prev-class-btn" class="class-nav-btn" aria-label="อาชีพก่อนหน้า">&lt;</button>
+        <div class="preview-card">
+          <div id="preview-sprite" class="sprite">🎭</div>
+          <h2 id="class-name">เลือกอาชีพ</h2>
+          <div id="skill-list" class="skills"></div>
+        </div>
+        <button id="next-class-btn" class="class-nav-btn" aria-label="อาชีพถัดไป">&gt;</button>
+      </section>
+
+      <aside class="stats-panel">
+        <div class="stats-card">
+          <h3>ค่าสเตตัสเริ่มต้น</h3>
+          <div class="stat-row"><label>STR</label><div class="bar" id="stat-str"><div class="fill"></div></div><div class="val" id="val-str">0</div></div>
+          <div class="stat-row"><label>AGI</label><div class="bar" id="stat-agi"><div class="fill"></div></div><div class="val" id="val-agi">0</div></div>
+          <div class="stat-row"><label>VIT</label><div class="bar" id="stat-vit"><div class="fill"></div></div><div class="val" id="val-vit">0</div></div>
+          <div class="stat-row"><label>INT</label><div class="bar" id="stat-int"><div class="fill"></div></div><div class="val" id="val-int">0</div></div>
+          <div class="stat-row"><label>DEX</label><div class="bar" id="stat-dex"><div class="fill"></div></div><div class="val" id="val-dex">0</div></div>
+          <div class="stat-row"><label>LUK</label><div class="bar" id="stat-luk"><div class="fill"></div></div><div class="val" id="val-luk">0</div></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="lobby-footer">
+      <div class="name-wrap">
+        <input id="char-name" placeholder="ตั้งชื่อตัวละคร..." maxlength="12" aria-label="ชื่อผู้เล่น">
+        <button id="start-btn" class="btn disabled" disabled>เริ่มเกม</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game" class="screen">
+    <!-- top-left map button -->
+    <div class="hud hud-lefttop">
+      <button id="map-btn" class="icon" title="แผนที่">🗺️</button>
+    </div>
+
+    <!-- top-right money + bag -->
+    <div class="hud hud-righttop">
+      <div id="money" class="money">0</div>
+      <button id="inventory-btn" class="icon" title="กระเป๋า">🎒</button>
+    </div>
+
+    <!-- Boss Health Bar (Top Center) -->
+    <div id="boss-health-bar" class="boss-health-container hidden">
+      <div id="boss-name-label" class="boss-name"></div>
+      <div class="boss-hp-bar">
+        <div id="boss-hp-fill" class="boss-hp-fill"></div>
+      </div>
+      <div id="boss-hp-text" class="boss-hp-text"></div>
+    </div>
+
+
+    <div id="map-area">
+      <canvas id="map-canvas"></canvas>
+    </div>
+
+    <!-- bottom-center log (moved) -->
+    <div class="hud hud-bottomcenter">
+      <button id="log-toggle-btn" class="log-toggle-btn" title="ย่อ/ขยายหน้าต่างข้อความ">▲</button>
+      <div id="log" class="log" aria-live="polite"></div>
+      <!-- chat input is embedded into the log area so messages and commands use the same stream -->
+      <div id="log-input" style="display:flex;gap:8px;margin-top:8px">
+        <input id="chat-input" placeholder="พิมพ์ข้อความหรือคำสั่ง... (Enter เพื่อส่ง)" style="flex:1;padding:8px;border-radius:8px;border:0;background:#071826;color:var(--soft)" />
+        <button id="chat-send" class="btn">ส่ง</button>
+      </div>
+    </div>
+
+    <!-- left-bottom controls: stats button + skill cluster + mobile dpad triangle -->
+    <div id="stats-cluster" class="hud hud-leftbottom">
+      <button id="char-btn" class="big-btn" title="ตัวละคร">🧭</button>
+      <!-- skill cluster and mobile dpad are dynamically created by JS to avoid duplicates -->
+    </div>
+
+    <div class="hud right-panel">
+      <div id="quest-list" class="quest-list"></div>
+    </div>
+
+    <!-- UI Edit Mode Overlay -->
+    <div id="ui-edit-overlay" class="modal hidden">
+      <div class="modal-inner" style="text-align: center;">
+        <h3>โหมดแก้ไข UI - ย้ายและปรับขนาดปุ่มได้</h3>
+        <p style="font-size: 14px; color: var(--muted);">ลากปุ่มเพื่อย้ายตำแหน่ง หรือลากมุมขวาล่างเพื่อปรับขนาด</p>
+        <div style="display:flex; gap: 12px; justify-content: center; margin-top: 16px;" id="ui-edit-actions">
+          <button id="cancel-edit-ui-btn" class="btn">ยกเลิก</button>
+          <button id="reset-edit-ui-btn" class="btn secondary">รีเซ็ต</button>
+          <button id="save-edit-ui-btn" class="btn primary">บันทึก</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Modals -->
+    <div id="inventory" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-inner">
+        <h3>กระเป๋า</h3>
+        <div id="inventory-grid" class="grid-4"></div>
+        <div class="equip-slots">
+          <div>อาวุธ: <span id="slot-weapon">—</span></div>
+          <div>ชุดเกราะ: <span id="slot-armor">—</span></div>
+        </div>
+        <button class="btn close" data-target="inventory">ปิด</button>
+      </div>
+    </div>
+
+    <div id="map-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-inner">
+        <div class="map-modal-header">
+          <h3>แผนที่</h3>
+          <button class="btn close" data-target="map-modal">ปิด</button>
+        </div>
+        <div class="map-card-container">
+          <button id="map-prev-btn" class="map-nav-btn">&lt;</button>
+          <div id="map-card-content">
+            <!-- Content is generated by JS -->
+          </div>
+          <button id="map-next-btn" class="map-nav-btn">&gt;</button>
+        </div>
+        <div class="map-modal-footer">
+          <button id="map-travel-btn" class="btn primary">เดินทาง</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="stats-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-inner">
+        <h3>ค่าสเตตัส</h3>
+        <div id="stats-full"></div>
+        <button class="btn close" data-target="stats-modal">ปิด</button>
+      </div>
+    </div>
+
+    <div id="shop-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-inner">
+        <h3 id="shop-title">ร้านค้า</h3>
+        <div id="shop-list" class="shop-list"></div>
+        <button class="btn close" data-target="shop-modal">ปิด</button>
+      </div>
+    </div>
+
+    <div id="quest-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-inner">
+        <h3 id="quest-title">เควสรายวัน</h3>
+        <div id="quest-body"></div>
+        <button class="btn accept-quest">รับเควส</button>
+        <button class="btn close" data-target="quest-modal">ปิด</button>
+      </div>
+    </div>
+
+    <div id="item-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-inner">
+        <h3 id="item-title">ไอเทม</h3>
+        <div id="item-body"></div>
+        <div id="item-actions" style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"></div>
+        <button class="btn close" data-target="item-modal">ปิด</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Purchase Notification -->
+  <div id="purchase-toast" class="toast-notification"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
