@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Ragnarok — Survivor Prototype</title>
-  <meta name="description" content="Ragnarok Survivor Prototype - A fan-made survival RPG based on Ragnarok Online." />
+  <title>Six Scythe Beastbound Arena : 6 เคียว: สังเวียนสหายอสูร</title>
+  <meta name="description" content="Six Scythe Beastbound Arena - 6 เคียว:สังเวียนสหายอสูร" />
   <link rel="stylesheet" href="style.css">
   <!-- site favicon / tab logo -->
   <link rel="icon" type="image/png" href="assets/class-logo/game-logo.png">  <!-- Google Fonts -->
@@ -13,46 +13,11 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- floating audio button (FAB) with popup for controls -->
-  <div id="audio-fab-container">
-    <div class="fab-wrapper">
-      <button id="audio-fab" class="btn" title="เสียง" aria-haspopup="dialog" aria-expanded="false">🎵</button>
-      <div id="audio-popup" class="audio-popup hidden" role="dialog" aria-hidden="true" aria-label="การตั้งค่าเสียง">
-        <div class="audio-row">
-          <button id="music-toggle" class="icon-btn" aria-pressed="false" title="ปิด/เปิดเพลง"><span class="icon">🎵</span><span class="label">เพลง</span></button>
-        </div>
-        <div class="audio-row">
-          <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="ปรับความดังเพลง" />
-        </div>
-        <div class="audio-row">
-          <button id="sfx-toggle" class="icon-btn" aria-pressed="false" title="ปิด/เปิดเสียงเอฟเฟค"><span class="icon">🔉</span><span class="label">เอฟเฟค</span></button>
-        </div>
-        <div class="audio-row">
-          <input id="sfx-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="ปรับความดังเอฟเฟค" />
-        </div>
-      </div>
-    </div>
-    <!-- UI Settings FAB -->
-    <div class="fab-wrapper">
-      <button id="settings-fab" class="btn" title="ตั้งค่า UI" aria-haspopup="dialog" aria-expanded="false">⚙️</button>
-      <div id="settings-popup" class="audio-popup hidden" role="dialog" aria-hidden="true" aria-label="การตั้งค่า UI">
-        <div class="audio-row">
-          <button id="toggle-dpad-btn" class="icon-btn" aria-pressed="true"><span class="icon">🕹️</span><span class="label">ปุ่มเดิน</span></button>
-        </div>
-        <div class="audio-row">
-          <button id="toggle-skills-btn" class="icon-btn" aria-pressed="true"><span class="icon">⚔️</span><span class="label">ปุ่มสกิล</span></button>
-        </div>
-        <div class="audio-row" style="margin-top: 8px;">
-          <button id="edit-ui-btn" class="btn" style="width:100%;">แก้ไขตำแหน่ง UI</button>
-        </div>
-      </div>
-    </div>
-  </div>
   <!-- LOBBY (unchanged) -->
   <div id="lobby" class="screen active">
     <header class="topbar">
-      <h1>Ragnarok — Survivor Prototype</h1>
-      <div class="tag">Responsive · Mobile & Desktop</div>
+      <h1>Six Scythe Beastbound Arena</h1>
+      <div class="tag">Mobile & Desktop</div>
     </header>
 
     <main class="lobby-main">
@@ -60,7 +25,7 @@
         <div class="class-item" data-class="sword">🗡️<span>นักดาบ</span></div>
         <div class="class-item" data-class="archer">🏹<span>นักธนู</span></div>
         <div class="class-item" data-class="mage">🔮<span>นักเวท</span></div>
-        <div class="class-item" data-class="thief">🥷<span>โจร</span></div>
+        <div class="class-item" data-class="assassin">🥷<span>นักฆ่า</span></div>
         <div class="class-item" data-class="merchant">💰<span>พ่อค้า</span></div>
         <div class="class-item" data-class="priest">✝️<span>นักบวช</span></div>
       </aside>
@@ -98,15 +63,38 @@
 
   <!-- GAME SCREEN -->
   <div id="game" class="screen">
-    <!-- top-left map button -->
+    <!-- top-left character panel -->
     <div class="hud hud-lefttop">
-      <button id="map-btn" class="icon" title="แผนที่">🗺️</button>
+      <div id="char-panel" class="char-panel" title="ดูค่าสเตตัส">
+        <div id="char-portrait" class="char-portrait"></div>
+        <div id="char-info" class="char-info">
+          <div id="char-name-level" class="char-name-level"></div>
+          <div id="char-hp-bar" class="char-bar hp"></div>
+          <div id="char-mp-bar" class="char-bar mp"></div>
+          <div id="char-exp-bar" class="char-bar exp"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Minimap (Top Right) -->
+    <div id="minimap-container" class="hud" style="cursor: pointer;" title="เปิดแผนที่โลก">
+        <canvas id="minimap-canvas"></canvas>
     </div>
 
     <!-- top-right money + bag -->
     <div class="hud hud-righttop">
-      <div id="money" class="money">0</div>
+      <div id="money" class="money">
+        <span class="money-icon">💰</span>
+        <span id="money-value">0</span>
+      </div>
       <button id="inventory-btn" class="icon" title="กระเป๋า">🎒</button>
+      <!-- floating settings button (FAB) with popup for controls -->
+      <div id="audio-fab-container">
+        <!-- UI Settings FAB -->
+        <div class="fab-wrapper">
+          <button id="settings-fab" class="btn" title="ตั้งค่า" aria-haspopup="dialog" aria-expanded="false">⚙️</button>
+        </div>
+      </div>
     </div>
 
     <!-- Boss Health Bar (Top Center) -->
@@ -121,6 +109,7 @@
 
     <div id="map-area">
       <canvas id="map-canvas"></canvas>
+      <canvas id="vfx-canvas"></canvas> <!-- New canvas for smooth effects -->
     </div>
 
     <!-- bottom-center log (moved) -->
@@ -136,8 +125,6 @@
 
     <!-- left-bottom controls: stats button + skill cluster + mobile dpad triangle -->
     <div id="stats-cluster" class="hud hud-leftbottom">
-      <button id="char-btn" class="big-btn" title="ตัวละคร">🧭</button>
-      <!-- skill cluster and mobile dpad are dynamically created by JS to avoid duplicates -->
     </div>
 
     <div class="hud right-panel">
@@ -161,13 +148,28 @@
     <!-- Modals -->
     <div id="inventory" class="modal hidden" role="dialog" aria-modal="true">
       <div class="modal-inner">
-        <h3>กระเป๋า</h3>
-        <div id="inventory-grid" class="grid-4"></div>
-        <div class="equip-slots">
-          <div>อาวุธ: <span id="slot-weapon">—</span></div>
-          <div>ชุดเกราะ: <span id="slot-armor">—</span></div>
+        <div class="inv-header">
+          <h3>กระเป๋า</h3>
+          <button id="equipment-btn" class="icon" title="อุปกรณ์">🛡️</button>
         </div>
-        <button class="btn close" data-target="inventory">ปิด</button>
+        <div id="inventory-grid" class="grid-4" style="margin-top: 12px;"></div>
+        <button class="btn close" data-target="inventory" style="margin-top: 12px;">ปิด</button>
+      </div>
+    </div>
+
+    <div id="equipment-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-inner">
+        <div class="inv-header">
+          <h3>อุปกรณ์สวมใส่</h3>
+          <div>
+            <button class="btn close" data-target="equipment-modal">ปิด</button>
+          </div>
+        </div>
+        <div id="equipment-view-content" class="equipment-grid"></div>
+      </div>
+    </div>
+    <div id="char-details-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-inner"><div class="inv-header"><h3>รายละเอียดตัวละคร</h3><button class="btn close" data-target="char-details-modal">ปิด</button></div><div id="char-details-content"></div>
       </div>
     </div>
 
@@ -190,11 +192,42 @@
       </div>
     </div>
 
+    <!-- Settings Popup (Moved to be a direct child of #game for correct z-index stacking) -->
+    <div id="settings-popup" class="audio-popup hidden" role="dialog" aria-hidden="true" aria-label="การตั้งค่า UI" style="z-index: 150;">
+      <div class="audio-row">
+        <button id="music-toggle" class="icon-btn" aria-pressed="false" title="ปิด/เปิดเพลง"><span class="icon">🎵</span><span class="label">เพลง</span></button>
+      </div>
+      <div class="audio-row">
+        <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="ปรับความดังเพลง" />
+      </div>
+      <div class="audio-row">
+        <button id="sfx-toggle" class="icon-btn" aria-pressed="false" title="ปิด/เปิดเสียงเอฟเฟค"><span class="icon">🔉</span><span class="label">เอฟเฟค</span></button>
+      </div>
+      <div class="audio-row">
+        <input id="sfx-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="ปรับความดังเอฟเฟค" />
+      </div>
+      <hr style="border-color: rgba(255,255,255,0.1); margin: 8px 0;">
+      <div class="audio-row">
+        <button id="toggle-dpad-btn" class="icon-btn" aria-pressed="true"><span class="icon">🕹️</span><span class="label">ปุ่มเดิน</span></button>
+      </div>
+      <div class="audio-row">
+        <button id="toggle-skills-btn" class="icon-btn" aria-pressed="true"><span class="icon">⚔️</span><span class="label">ปุ่มสกิล</span></button>
+      </div>
+      <div class="audio-row" style="margin-top: 8px;">
+        <button id="edit-ui-btn" class="btn" style="width:100%;">แก้ไขตำแหน่ง UI</button>
+      </div>
+    </div>
+
     <div id="stats-modal" class="modal hidden" role="dialog" aria-modal="true">
       <div class="modal-inner">
-        <h3>ค่าสเตตัส</h3>
+        <div class="inv-header">
+          <h3>ค่าสเตตัส</h3>
+          <button id="char-details-btn" class="icon" title="ดูรายละเอียดค่าพลัง">🔎</button>
+        </div>
         <div id="stats-full"></div>
-        <button class="btn close" data-target="stats-modal">ปิด</button>
+        <div id="stats-modal-footer" class="modal-footer">
+          <button class="btn close" data-target="stats-modal">ปิด</button>
+        </div>
       </div>
     </div>
 
@@ -226,8 +259,11 @@
 
   </div>
 
-  <!-- Floating Purchase Notification -->
-  <div id="purchase-toast" class="toast-notification"></div>
+  <!-- Floating Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Fullscreen VFX Container (for Level Up, etc.) -->
+  <div id="vfx-container" class="vfx-container"></div>
 
   <script src="app.js"></script>
 </body>
